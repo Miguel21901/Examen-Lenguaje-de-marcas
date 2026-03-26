@@ -1,0 +1,55 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Habilidades{% endblock %}
+{% block contenido %}
+<div class="admin-cab"><h1>Habilidades técnicas</h1></div>
+<div class="form-caja" style="margin-bottom:1.4rem">
+  <h2 style="font-family:var(--titulo);font-size:.95rem;font-weight:700;margin-bottom:1rem">Añadir habilidad</h2>
+  <form method="POST" action="{{ url_for('admin_habilidad_nueva') }}">
+    <div class="skill-add-row">
+      <div><label class="label">Nombre</label><input class="input" type="text" name="nombre" required placeholder="Python"></div>
+      <div><label class="label">Categoría</label>
+        <select class="select" name="categoria">
+          <option>Backend</option><option>Frontend</option><option>Sistemas</option><option>Herramientas</option><option>Otros</option>
+        </select></div>
+      <div><label class="label">Nivel (0-100)</label><input class="input" type="number" name="nivel" min="0" max="100" value="80"></div>
+      <div><label class="label">&nbsp;</label><button type="submit" class="btn btn-p btn-sm" style="width:100%">Añadir</button></div>
+    </div>
+  </form>
+</div>
+<div class="tabla-wrap"><table>
+  <thead><tr><th>Nombre</th><th>Categoría</th><th>Nivel</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for h in habilidades %}
+    <tr>
+      <td class="td-p">{{ h['nombre'] }}</td>
+      <td style="font-family:var(--mono);font-size:.68rem">{{ h['categoria'] }}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:.65rem">
+          <div style="width:75px;height:2px;background:var(--borde);border-radius:1px;overflow:hidden">
+            <div style="height:100%;width:{{ h['nivel'] }}%;background:var(--acento2)"></div>
+          </div>
+          <span style="font-family:var(--mono);font-size:.6rem;color:var(--texto3)">{{ h['nivel'] }}%</span>
+        </div>
+      </td>
+      <td>
+        <div class="acciones">
+          <form method="POST" action="{{ url_for('admin_habilidad_editar', id=h['id']) }}" style="display:flex;gap:.35rem;align-items:center">
+            <input class="input" type="text" name="nombre" value="{{ h['nombre'] }}" style="width:100px;padding:4px 8px;font-size:.7rem">
+            <select class="select" name="categoria" style="padding:4px 8px;font-size:.7rem;width:105px">
+              {% for cat in ['Backend','Frontend','Sistemas','Herramientas','Otros'] %}
+                <option {% if h['categoria']==cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+            <input class="input" type="number" name="nivel" value="{{ h['nivel'] }}" style="width:60px;padding:4px 8px;font-size:.7rem" min="0" max="100">
+            <button type="submit" class="btn btn-s btn-xs">OK</button>
+          </form>
+          <form method="POST" action="{{ url_for('admin_habilidad_eliminar', id=h['id']) }}" onsubmit="return confirm('¿Eliminar?')">
+            <button type="submit" class="btn btn-d">×</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

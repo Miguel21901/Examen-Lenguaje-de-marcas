@@ -1,0 +1,29 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Mensajes{% endblock %}
+{% block contenido %}
+<div class="admin-cab"><h1>Mensajes de contacto</h1></div>
+<div class="tabla-wrap">
+  {% if mensajes %}
+  <table>
+    <thead><tr><th>Nombre</th><th>Email</th><th>Mensaje</th><th>Fecha</th><th></th></tr></thead>
+    <tbody>
+      {% for m in mensajes %}
+      <tr class="{% if not m['leido'] %}sin-leer{% endif %}">
+        <td class="td-p">{{ m['nombre'] }}</td>
+        <td style="font-family:var(--mono);font-size:.7rem">{{ m['email'] }}</td>
+        <td style="max-width:320px">{{ m['mensaje'] }}</td>
+        <td style="font-family:var(--mono);font-size:.6rem;color:var(--texto3);white-space:nowrap">{{ m['creado_en'][:10] }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_mensaje_eliminar', id=m['id']) }}" onsubmit="return confirm('¿Eliminar?')">
+            <button type="submit" class="btn btn-d">Borrar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="padding:1.4rem;font-family:var(--mono);font-size:.72rem;color:var(--texto3)">No hay mensajes todavía.</p>
+  {% endif %}
+</div>
+{% endblock %}

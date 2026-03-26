@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Luis · Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="{{ url_for('index') }}" class="nav-logo">luis<span>.</span></a>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}"     class="nav-a {% if request.endpoint=='index'               %}activo{% endif %}">inicio</a>
+    <a href="{{ url_for('proyectos') }}" class="nav-a {% if request.endpoint=='proyectos'            %}activo{% endif %}">proyectos</a>
+    <a href="{{ url_for('blog') }}"      class="nav-a {% if request.endpoint in ['blog','entrada']   %}activo{% endif %}">blog</a>
+    <a href="{{ url_for('contacto') }}"  class="nav-a {% if request.endpoint=='contacto'             %}activo{% endif %}">contacto</a>
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-a admin-link">admin</a>
+  </div>
+  <button class="nav-burger">☰</button>
+</nav>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+    <div class="flashes">
+      {% for cat, msg in msgs %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block contenido %}{% endblock %}
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">luis<span>.</span></span>
+    <span class="footer-copy">Portfolio personal · ASIR 2024–2025</span>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="{{ url_for('admin_login') }}">Panel</a>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}{% if proyecto %}Editar{% else %}Nuevo{% endif %} Proyecto{% endblock %}
+{% block contenido %}
+<div class="admin-cab"><h1>{% if proyecto %}Editar proyecto{% else %}Nuevo proyecto{% endif %}</h1><a href="{{ url_for('admin_proyectos') }}" class="btn btn-s btn-sm">← Volver</a></div>
+<div class="form-caja"><form method="POST">
+  <div class="grupo"><label class="label">Título *</label>
+    <input class="input" type="text" name="titulo" required value="{{ proyecto['titulo'] if proyecto else '' }}" placeholder="Nombre del proyecto"></div>
+  <div class="grupo"><label class="label">Descripción *</label>
+    <textarea class="textarea" name="descripcion" required placeholder="Describe el proyecto…">{{ proyecto['descripcion'] if proyecto else '' }}</textarea></div>
+  <div class="grupo"><label class="label">Tecnologías * (separadas por coma)</label>
+    <input class="input" type="text" name="tecnologias" required value="{{ proyecto['tecnologias'] if proyecto else '' }}" placeholder="Python, Flask, SQLite"></div>
+  <div class="grupo"><label class="label">URL GitHub</label>
+    <input class="input" type="url" name="url_github" value="{{ proyecto['url_github'] if proyecto else '' }}" placeholder="https://github.com/…"></div>
+  <div class="grupo"><label class="label">URL Demo / Live</label>
+    <input class="input" type="url" name="url_live" value="{{ proyecto['url_live'] if proyecto else '' }}" placeholder="https://…"></div>
+  <div class="grupo"><label class="check">
+    <input type="checkbox" name="destacado" {% if proyecto and proyecto['destacado'] %}checked{% endif %}>
+    <span>Proyecto destacado (visible en la home)</span>
+  </label></div>
+  <button type="submit" class="btn btn-p">{% if proyecto %}Guardar cambios{% else %}Crear proyecto{% endif %} →</button>
+</form></div>
+{% endblock %}

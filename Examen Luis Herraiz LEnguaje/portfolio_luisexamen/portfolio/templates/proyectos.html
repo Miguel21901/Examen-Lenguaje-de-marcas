@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block titulo %}Proyectos · Luis{% endblock %}
+{% block contenido %}
+<div class="cab"><div class="inner"><div class="cab-sub">Lo que he construido</div><h1 class="cab-tit">Proyectos</h1></div></div>
+<section class="sec" style="padding-top:0"><div class="inner">
+  <div class="grid-proy">
+    {% for p in proyectos %}
+    <div class="card-proy">
+      {% if p['destacado'] %}<span class="badge-dest">★ Destacado</span>{% endif %}
+      <h3 class="proy-tit">{{ p['titulo'] }}</h3>
+      <p class="proy-desc">{{ p['descripcion'] }}</p>
+      <div class="proy-techs">
+        {% for t in p['tecnologias'].split(',') %}<span class="tech">{{ t.strip() }}</span>{% endfor %}
+      </div>
+      <div class="proy-links">
+        {% if p['url_github'] %}<a href="{{ p['url_github'] }}" class="proy-link" target="_blank">↗ GitHub</a>{% endif %}
+        {% if p['url_live']   %}<a href="{{ p['url_live'] }}"   class="proy-link" target="_blank">↗ Demo</a>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

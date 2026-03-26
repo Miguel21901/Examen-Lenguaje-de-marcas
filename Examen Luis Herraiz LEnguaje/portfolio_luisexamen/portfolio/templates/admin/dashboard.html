@@ -1,0 +1,40 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Dashboard{% endblock %}
+{% block contenido %}
+<div class="admin-cab">
+  <h1>Dashboard</h1>
+  <span style="font-family:var(--mono);font-size:.66rem;color:var(--texto3)">Sesión: {{ session.admin }}</span>
+</div>
+<div class="stats-row">
+  <div class="stat-caja"><div class="stat-big">{{ stats.proyectos }}</div><div class="stat-lbl">Proyectos</div></div>
+  <div class="stat-caja"><div class="stat-big">{{ stats.entradas }}</div><div class="stat-lbl">Entradas</div></div>
+  <div class="stat-caja"><div class="stat-big">{{ stats.habilidades }}</div><div class="stat-lbl">Habilidades</div></div>
+  <div class="stat-caja">
+    <div class="stat-big" style="color:{% if stats.no_leidos > 0 %}var(--rojo){% else %}var(--acento){% endif %}">{{ stats.no_leidos }}</div>
+    <div class="stat-lbl">Sin leer</div>
+  </div>
+</div>
+<div class="tabla-wrap">
+  <div style="padding:1.1rem 1.1rem .7rem;border-bottom:1px solid var(--borde);display:flex;align-items:center;justify-content:space-between">
+    <h2 style="font-family:var(--titulo);font-weight:700;font-size:.95rem">Últimos mensajes</h2>
+    <a href="{{ url_for('admin_mensajes') }}" class="btn btn-s btn-xs">Ver todos →</a>
+  </div>
+  {% if mensajes %}
+  <table>
+    <thead><tr><th>Nombre</th><th>Email</th><th>Mensaje</th><th>Fecha</th></tr></thead>
+    <tbody>
+      {% for m in mensajes %}
+      <tr class="{% if not m['leido'] %}sin-leer{% endif %}">
+        <td class="td-p">{{ m['nombre'] }}</td>
+        <td style="font-family:var(--mono);font-size:.7rem">{{ m['email'] }}</td>
+        <td>{{ m['mensaje'][:70] }}{% if m['mensaje']|length > 70 %}…{% endif %}</td>
+        <td style="font-family:var(--mono);font-size:.6rem;color:var(--texto3)">{{ m['creado_en'][:10] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="padding:1.4rem;font-family:var(--mono);font-size:.72rem;color:var(--texto3)">No hay mensajes todavía.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block titulo %}Luis · Desarrollador Web & ASIR{% endblock %}
+{% block contenido %}
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-chip js-reveal">Desarrollador Web · Estudiante ASIR · Apasionado de la tecnología</div>
+    <h1 class="hero-h1 js-reveal">
+      Hola, soy<br>
+      <em>Luis.</em>
+    </h1>
+    <p class="hero-desc js-reveal">
+      Estudiante de ASIR con pasión por el desarrollo web.
+      Construyo aplicaciones con Python, Flask y bases de datos SQL.
+      Aquí puedes ver mis proyectos y seguir mi aprendizaje.
+    </p>
+    <div class="hero-btns js-reveal">
+      <a href="{{ url_for('proyectos') }}" class="btn btn-p">Ver proyectos →</a>
+      <a href="{{ url_for('contacto') }}"  class="btn btn-s">Contactar</a>
+    </div>
+    <div class="hero-stats js-reveal">
+      <div><div class="stat-n">{{ proyectos|length }}+</div><div class="stat-l">Proyectos</div></div>
+      <div><div class="stat-n">{{ entradas|length }}</div><div class="stat-l">Entradas publicadas</div></div>
+      <div><div class="stat-n">ASIR</div><div class="stat-l">Ciclo formativo</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-tit">Proyectos destacados</h2>
+      <a href="{{ url_for('proyectos') }}" class="sec-mas">Ver todos →</a>
+    </div>
+    <div class="grid-proy">
+      {% for p in proyectos %}
+      <div class="card-proy">
+        {% if p['destacado'] %}<span class="badge-dest">★ Destacado</span>{% endif %}
+        <h3 class="proy-tit">{{ p['titulo'] }}</h3>
+        <p class="proy-desc">{{ p['descripcion'][:150] }}{% if p['descripcion']|length > 150 %}…{% endif %}</p>
+        <div class="proy-techs">
+          {% for t in p['tecnologias'].split(',') %}
+            <span class="tech">{{ t.strip() }}</span>
+          {% endfor %}
+        </div>
+        <div class="proy-links">
+          {% if p['url_github'] %}<a href="{{ p['url_github'] }}" class="proy-link" target="_blank">↗ GitHub</a>{% endif %}
+          {% if p['url_live']   %}<a href="{{ p['url_live'] }}"   class="proy-link" target="_blank">↗ Demo</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec js-skills">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-tit">Habilidades técnicas</h2>
+    </div>
+    <div class="grid-skills">
+      {% for s in habilidades %}
+      <div class="skill-item">
+        <div class="skill-head">
+          <span class="skill-nom">{{ s['nombre'] }}</span>
+          <span class="skill-cat">{{ s['categoria'] }}</span>
+        </div>
+        <div class="skill-barra">
+          <div class="skill-fill" data-nivel="{{ s['nivel'] }}"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if entradas %}
+<section class="sec sec-alt">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-tit">Últimas entradas</h2>
+      <a href="{{ url_for('blog') }}" class="sec-mas">Ver todas →</a>
+    </div>
+    <div class="grid-blog">
+      {% for e in entradas %}
+      <a href="{{ url_for('entrada', slug=e['slug']) }}" class="card-blog">
+        <div class="blog-fecha">{{ e['creado_en'][:10] }}</div>
+        <h3 class="blog-tit">{{ e['titulo'] }}</h3>
+        {% if e['extracto'] %}<p class="blog-ext">{{ e['extracto'][:110] }}…</p>{% endif %}
+        <span class="blog-leer">Leer más →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

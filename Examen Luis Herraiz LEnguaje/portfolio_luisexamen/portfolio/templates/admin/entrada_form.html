@@ -1,0 +1,18 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}{% if entrada %}Editar{% else %}Nueva{% endif %} Entrada{% endblock %}
+{% block contenido %}
+<div class="admin-cab"><h1>{% if entrada %}Editar entrada{% else %}Nueva entrada{% endif %}</h1><a href="{{ url_for('admin_entradas') }}" class="btn btn-s btn-sm">← Volver</a></div>
+<div class="form-caja" style="max-width:820px"><form method="POST">
+  <div class="grupo"><label class="label">Título *</label>
+    <input class="input" type="text" name="titulo" required value="{{ entrada['titulo'] if entrada else '' }}" placeholder="Título de la entrada"></div>
+  <div class="grupo"><label class="label">Extracto (resumen corto)</label>
+    <input class="input" type="text" name="extracto" value="{{ entrada['extracto'] if entrada else '' }}" placeholder="Una frase resumen…"></div>
+  <div class="grupo"><label class="label">Contenido * (separa párrafos con línea en blanco)</label>
+    <textarea class="textarea" name="contenido" required style="min-height:250px" placeholder="Escribe el contenido aquí…">{{ entrada['contenido'] if entrada else '' }}</textarea></div>
+  <div class="grupo"><label class="check">
+    <input type="checkbox" name="publicado" {% if entrada and entrada['publicado'] %}checked{% endif %}>
+    <span>Publicada (visible en el blog)</span>
+  </label></div>
+  <button type="submit" class="btn btn-p">{% if entrada %}Guardar cambios{% else %}Crear entrada{% endif %} →</button>
+</form></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block titulo %}Contacto · Luis{% endblock %}
+{% block contenido %}
+<div class="cab"><div class="inner"><div class="cab-sub">Escríbeme</div><h1 class="cab-tit">Contacto</h1></div></div>
+<section class="sec" style="padding-top:0"><div class="inner">
+  <div class="cont-grid">
+    <div class="cont-info">
+      <h2>¿Hablamos?</h2>
+      <p>Si tienes alguna propuesta, pregunta o simplemente quieres charlar sobre tecnología, estaré encantado de responderte.</p>
+      <div class="cont-dato"><strong>Formación</strong><span>ASIR · Administración de Sistemas Informáticos en Red</span></div>
+      <div class="cont-dato"><strong>Intereses</strong><span>Desarrollo web, bases de datos, redes y sistemas</span></div>
+      <div class="cont-dato"><strong>Disponibilidad</strong><span>Proyectos académicos y colaboraciones</span></div>
+    </div>
+    <div>
+      <form method="POST">
+        <div class="grupo"><label class="label" for="nombre">Nombre</label>
+          <input class="input" type="text" id="nombre" name="nombre" required placeholder="Tu nombre"></div>
+        <div class="grupo"><label class="label" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" required placeholder="tu@email.com"></div>
+        <div class="grupo"><label class="label" for="mensaje">Mensaje</label>
+          <textarea class="textarea" id="mensaje" name="mensaje" required placeholder="¿En qué puedo ayudarte?"></textarea></div>
+        <button type="submit" class="btn btn-p">Enviar mensaje →</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

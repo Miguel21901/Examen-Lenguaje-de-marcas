@@ -1,0 +1,24 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Proyectos{% endblock %}
+{% block contenido %}
+<div class="admin-cab"><h1>Proyectos</h1><a href="{{ url_for('admin_proyecto_nuevo') }}" class="btn btn-p btn-sm">+ Nuevo</a></div>
+<div class="tabla-wrap"><table>
+  <thead><tr><th>Título</th><th>Tecnologías</th><th>Destacado</th><th>Fecha</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for p in proyectos %}
+    <tr>
+      <td class="td-p">{{ p['titulo'] }}</td>
+      <td style="font-family:var(--mono);font-size:.66rem;color:var(--texto3)">{{ p['tecnologias'][:40] }}{% if p['tecnologias']|length>40%}…{% endif %}</td>
+      <td><span class="{% if p['destacado'] %}badge-si{% else %}badge-no{% endif %}">{% if p['destacado'] %}Sí{% else %}No{% endif %}</span></td>
+      <td style="font-family:var(--mono);font-size:.6rem;color:var(--texto3)">{{ p['creado_en'][:10] }}</td>
+      <td><div class="acciones">
+        <a href="{{ url_for('admin_proyecto_editar', id=p['id']) }}" class="btn btn-s btn-xs">Editar</a>
+        <form method="POST" action="{{ url_for('admin_proyecto_eliminar', id=p['id']) }}" onsubmit="return confirm('¿Eliminar?')">
+          <button type="submit" class="btn btn-d">Borrar</button>
+        </form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

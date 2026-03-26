@@ -1,0 +1,25 @@
+{% extends 'admin/base_admin.html' %}
+{% block titulo %}Entradas{% endblock %}
+{% block contenido %}
+<div class="admin-cab"><h1>Entradas del blog</h1><a href="{{ url_for('admin_entrada_nueva') }}" class="btn btn-p btn-sm">+ Nueva</a></div>
+<div class="tabla-wrap"><table>
+  <thead><tr><th>Título</th><th>Slug</th><th>Publicada</th><th>Fecha</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for e in entradas %}
+    <tr>
+      <td class="td-p">{{ e['titulo'] }}</td>
+      <td style="font-family:var(--mono);font-size:.66rem;color:var(--texto3)">{{ e['slug'] }}</td>
+      <td><span class="{% if e['publicado'] %}badge-si{% else %}badge-no{% endif %}">{% if e['publicado'] %}Sí{% else %}Borrador{% endif %}</span></td>
+      <td style="font-family:var(--mono);font-size:.6rem;color:var(--texto3)">{{ e['creado_en'][:10] }}</td>
+      <td><div class="acciones">
+        {% if e['publicado'] %}<a href="{{ url_for('entrada', slug=e['slug']) }}" class="btn btn-s btn-xs" target="_blank">Ver</a>{% endif %}
+        <a href="{{ url_for('admin_entrada_editar', id=e['id']) }}" class="btn btn-s btn-xs">Editar</a>
+        <form method="POST" action="{{ url_for('admin_entrada_eliminar', id=e['id']) }}" onsubmit="return confirm('¿Eliminar?')">
+          <button type="submit" class="btn btn-d">Borrar</button>
+        </form>
+      </div></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

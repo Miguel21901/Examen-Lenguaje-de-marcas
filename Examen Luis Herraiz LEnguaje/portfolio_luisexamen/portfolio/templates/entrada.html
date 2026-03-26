@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ entrada['titulo'] }} · Luis{% endblock %}
+{% block contenido %}
+<div class="cab"><div class="inner">
+  <div class="cab-sub">{{ entrada['creado_en'][:10] }} · Blog</div>
+  <h1 class="cab-tit" style="font-size:clamp(2rem,5vw,3.4rem);line-height:1.05">{{ entrada['titulo'] }}</h1>
+</div></div>
+<section class="sec" style="padding-top:0"><div class="entrada-body">
+  {% for p in entrada['contenido'].split('\n\n') %}<p>{{ p }}</p>{% endfor %}
+  <div class="entrada-volver"><a href="{{ url_for('blog') }}" class="btn btn-s">← Volver al blog</a></div>
+</div></section>
+{% endblock %}

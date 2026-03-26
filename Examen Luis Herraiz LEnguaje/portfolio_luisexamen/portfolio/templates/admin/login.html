@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso · Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=JetBrains+Mono:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}<div class="flashes">{% for cat,msg in msgs %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+<div class="login-page">
+  <div class="login-caja">
+    <div class="login-logo">luis<span>.</span></div>
+    <div class="login-sub">ACCESO AL PANEL DE ADMINISTRACIÓN</div>
+    <form method="POST">
+      <div class="grupo"><label class="label">Usuario</label>
+        <input class="input" type="text" name="usuario" required autofocus placeholder="admin"></div>
+      <div class="grupo"><label class="label">Contraseña</label>
+        <input class="input" type="password" name="clave" required placeholder="••••••••"></div>
+      <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;margin-top:.3rem">Entrar →</button>
+    </form>
+    <div style="margin-top:1.3rem;text-align:center">
+      <a href="{{ url_for('index') }}" style="font-family:var(--mono);font-size:.58rem;color:var(--texto3)">← Volver a la web</a>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

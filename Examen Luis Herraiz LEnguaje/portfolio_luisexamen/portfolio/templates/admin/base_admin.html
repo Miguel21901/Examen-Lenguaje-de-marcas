@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Admin{% endblock %} · Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}<div class="flashes">{% for cat,msg in msgs %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+<div class="admin-wrap">
+  <aside class="sidebar">
+    <a href="{{ url_for('index') }}" class="sb-logo">luis<span>.</span></a>
+    <div class="sb-sub">PANEL DE ADMINISTRACIÓN</div>
+    <div class="sb-sec">Contenido</div>
+    <a href="{{ url_for('admin_dashboard') }}"  class="sb-a {% if request.endpoint=='admin_dashboard'   %}activo{% endif %}">⬡ Dashboard</a>
+    <a href="{{ url_for('admin_proyectos') }}"  class="sb-a {% if 'proyecto'  in request.endpoint       %}activo{% endif %}">◈ Proyectos</a>
+    <a href="{{ url_for('admin_entradas') }}"   class="sb-a {% if 'entrada'   in request.endpoint       %}activo{% endif %}">✦ Entradas</a>
+    <a href="{{ url_for('admin_habilidades') }}" class="sb-a {% if 'habilidad' in request.endpoint      %}activo{% endif %}">◎ Habilidades</a>
+    <div class="sb-sec">Comunicación</div>
+    <a href="{{ url_for('admin_mensajes') }}"   class="sb-a {% if 'mensaje'   in request.endpoint       %}activo{% endif %}">◇ Mensajes</a>
+    <div class="sb-sec">Sistema</div>
+    <a href="{{ url_for('index') }}"            class="sb-a">↗ Ver web</a>
+    <a href="{{ url_for('admin_logout') }}"     class="sb-a rojo">← Cerrar sesión</a>
+  </aside>
+  <main class="admin-main">{% block contenido %}{% endblock %}</main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

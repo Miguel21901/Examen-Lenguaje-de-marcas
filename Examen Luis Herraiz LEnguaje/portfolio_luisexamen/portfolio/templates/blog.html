@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block titulo %}Blog · Luis{% endblock %}
+{% block contenido %}
+<div class="cab"><div class="inner"><div class="cab-sub">Apuntes y reflexiones</div><h1 class="cab-tit">Blog</h1></div></div>
+<section class="sec" style="padding-top:0"><div class="inner">
+  {% if entradas %}
+    <div class="grid-blog">
+      {% for e in entradas %}
+      <a href="{{ url_for('entrada', slug=e['slug']) }}" class="card-blog">
+        <div class="blog-fecha">{{ e['creado_en'][:10] }}</div>
+        <h3 class="blog-tit">{{ e['titulo'] }}</h3>
+        {% if e['extracto'] %}<p class="blog-ext">{{ e['extracto'] }}</p>{% endif %}
+        <span class="blog-leer">Leer más →</span>
+      </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="font-family:var(--mono);font-size:.8rem;color:var(--texto3)">Próximamente — el blog está en construcción.</p>
+  {% endif %}
+</div></section>
+{% endblock %}
